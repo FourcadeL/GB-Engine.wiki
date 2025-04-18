@@ -8,9 +8,16 @@ The audio engine has **four** Major components :
 
 The audio module handles hardware initialization, song playback, sound effect playback and CH3 wavetable.
 
+>[!INFO] Song Playback
+>Song Playback is handled as follows :
+>- audio initialise trackers on specific songs
+>- trackers interpret a list of instructions and pass notes to play to instruments
+>- instruments play individual notes on each channels
 
+Audio tracks must follow the [[Song format]]
+SFX must follow the [[SFX format]]
 
-## Audio
+## Audio module
 
 **Main audio module**
 Contains the main audio control routines.
@@ -25,9 +32,10 @@ Control routines :
 
 Timed_routines :
 - Audio_update()
+## Tracker module 
+#### State Machine
 
-
-## SFX
+## SFX module
 
 **Sound effect module**
 Handles sound effects on top of songs playback.
@@ -41,16 +49,3 @@ Control routines :
 
 Timed_routines :
 - sfx_update()
-
-## Song format
-
-
-## SFX format
-
-The sfx handler can handle 32 sound effects (5 bits indexed).
-Each sound effect is stored as a table.
-
-- ``$xx, $xx, $xx, $xx, $xx`` : 5 bytes for register values, the values of registers NRx0, NRx1, NRx2, NRx3, NRx4.
-- ``$cc`` : 1 control byte, the delay before the next register update in sound effect
-
-Each table **must** be terminated by two bytes : ``$FF, $dd`` where ``$dd`` is the delay before giving back the handle for song playback on the channel.
